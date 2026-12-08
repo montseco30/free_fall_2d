@@ -1,0 +1,48 @@
+#!/bin/bash
+#SBATCH --job-name=freefall_2d
+#SBATCH --account=compfor203f26s001_class
+#SBATCH --partition=standard
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=2G
+#SBATCH --time=00:45:00
+#SBATCH --output=logs/freefall_2d_%j.out
+
+module purge
+module load python 3.14
+
+mkdir -p logs results
+
+TMP_CSV="/tmp/free_fall_2d_${SLURM_JOB_ID}.csv"
+
+python3 src/free_fall_2d.py --num-masses 5000 --cores 1  --trial 1 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 1  --trial 2 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 1  --trial 3 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+
+python3 src/free_fall_2d.py --num-masses 5000 --cores 2  --trial 1 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 2  --trial 2 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 2  --trial 3 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+
+python3 src/free_fall_2d.py --num-masses 5000 --cores 4  --trial 1 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 4  --trial 2 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 4  --trial 3 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+
+python3 src/free_fall_2d.py --num-masses 5000 --cores 8  --trial 1 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 8  --trial 2 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 8  --trial 3 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+
+python3 src/free_fall_2d.py --num-masses 5000 --cores 16 --trial 1 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 16 --trial 2 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 16 --trial 3 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+
+python3 src/free_fall_2d.py --num-masses 5000 --cores 32 --trial 1 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 32 --trial 2 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+python3 src/free_fall_2d.py --num-masses 5000 --cores 32 --trial 3 --output-csv "$TMP_CSV" --timing-log "results/timings.csv"
+
+cp "$TMP_CSV" results/free_fall_2d_results.csv
+
+python3 src/analyze_results.py
+python3 src/make_plot.py
+
+echo "Done! Job ID: $SLURM_JOB_ID"
