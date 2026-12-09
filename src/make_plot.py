@@ -93,7 +93,7 @@ for d in [0.01, 0.05, 0.1, 0.2]:
       [
           r
           for r in sim_rows
-          if r["drag"] == d and r["v0"] == 100.0 and r["angle_deg"] == 30.0
+          if r["drag_coef"] == d and r["v0"] == 100.0 and abs(r["angle_rad"] - 0.5236) < 0.01
       ],
       key=lambda x: x["mass"],
   )
@@ -124,8 +124,8 @@ for d in [0.01, 0.05, 0.1, 0.2]:
           r
           for r in sim_rows
           if r["mass"] == sample_mass
-          and r["drag"] == d
-          and r["angle_deg"] == 0.0
+          and r["drag_coef"] == d
+          and abs(r["angle_rad"] - 0.0) < 0.01
       ],
       key=lambda x: x["v0"],
   )

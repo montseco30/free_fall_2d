@@ -10,20 +10,20 @@
 #SBATCH --output=logs/freefall_2d_test_%j.out
 
 module purge
-module load python 3.14
+module load python/3.11
 
 mkdir -p logs results
 
-pytest -v
+python3 -m pytest -v
 
 TMP_CSV="/tmp/free_fall_2d_test${SLURM_JOB_ID}.csv"
 
 python3 src/free_fall_2d.py \
-    --num-masses 100 \
+    --num_masses 100 \
     --cores 4 \
     --trial 1 \
-    --output-csv "$TMP_CSV" \
-    --timing-log "results/test_timings.csv" \
+    --output_csv "$TMP_CSV" \
+    --timing-log "results/test_timings.csv"
 
 rm -f "$TMP_CSV"
 

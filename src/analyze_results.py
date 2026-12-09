@@ -41,14 +41,14 @@ def analyze(csv_path="results/timings.csv"):
     t1_setup_mean, _ = mean_and_std(t1_setups)
     t1_io_mean, _ = mean_and_std(t1_ios)
 
-    p = t1_compute_mean / t1_mean
-    s_max = 1 / (1 - p)
+    P = t1_compute_mean / t1_mean
+    s_max = 1 / (1 - P)
 
     print(f"1-Core Mean Total Time:           {t1_mean:.4f} s")
     print(f"1-Core Mean Compute Time:         {t1_compute_mean:.4f} s")
     print(f"1-Core Mean Setup + I/O Time:     {t1_setup_mean + t1_io_mean:.4f} s")
-    print(f"Estimated Parallel Fraction (P):  {p:.5f} ({p*100:.2f}%)")
-    print(f"Serial Fraction (1 - P):          {1 - p:.5f} ({(1-p)*100:.2f}%)")
+    print(f"Estimated Parallel Fraction (P):  {P:.5f} ({P*100:.2f}%)")
+    print(f"Serial Fraction (1 - P):          {1 - P:.5f} ({(1-P)*100:.2f}%)")
     print(f"Theoretical Max Speedup (p->inf): {s_max:.2f}x\n")
 
     header = (

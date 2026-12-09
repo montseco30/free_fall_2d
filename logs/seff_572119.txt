@@ -1,0 +1,11 @@
+Job ID: 572119
+Cluster: greatlakes
+User/Group: montseco/montseco
+State: COMPLETED (exit code 0)
+Nodes: 1
+Cores per node: 32
+CPU Utilized: 02:56:32
+CPU Efficiency: 9.59% of 1-06:40:00 core-walltime
+Job Wall-clock time: 00:57:30
+Memory Utilized: 230.40 MB
+Memory Efficiency: 11.25% of 2.00 GB (2.00 GB/node)

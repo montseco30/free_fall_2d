@@ -1,0 +1,5 @@
+JobID           JobName    Account  Partition  AllocCPUS      State    Elapsed     MaxRSS 
+------------ ---------- ---------- ---------- ---------- ---------- ---------- ---------- 
+554466       freefall_+ compfor20+   standard          4  COMPLETED   00:00:17            
+554466.batch      batch compfor20+                     4  COMPLETED   00:00:17     31144K 
+554466.exte+     extern compfor20+                     4  COMPLETED   00:00:17            

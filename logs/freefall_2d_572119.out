@@ -1,0 +1,24 @@
+1-Core Mean Total Time:           548.3018 s
+1-Core Mean Compute Time:         548.0069 s
+1-Core Mean Setup + I/O Time:     0.2949 s
+Estimated Parallel Fraction (P):  0.99946 (99.95%)
+Serial Fraction (1 - P):          0.00054 (0.05%)
+Theoretical Max Speedup (p->inf): 1859.41x
+
+ Cores |   Mean (s) | Std Dev (s) |   Speedup | Efficiency | Amdahl Pred
+Traceback (most recent call last):
+  File "/home/montseco/free_fall_2d/src/analyze_results.py", line 74, in <module>
+    analyze()
+  File "/home/montseco/free_fall_2d/src/analyze_results.py", line 65, in analyze
+    s_amdahl = 1.0 / ((1.0 - P) + (P / p))
+                             ^
+NameError: name 'P' is not defined. Did you mean: 'p'?
+Saved results/speedup_plot.png successfully!
+Traceback (most recent call last):
+  File "/home/montseco/free_fall_2d/src/make_plot.py", line 93, in <module>
+    [
+  File "/home/montseco/free_fall_2d/src/make_plot.py", line 96, in <listcomp>
+    if r["drag"] == d and r["v0"] == 100.0 and r["angle_deg"] == 30.0
+       ~^^^^^^^^
+KeyError: 'drag'
+Done! Job ID: 572119
